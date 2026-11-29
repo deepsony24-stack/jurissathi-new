@@ -408,34 +408,22 @@ async function loadReviews() {
 
 loadReviews();
 
-window.sendBooking = async function () {
-  let type = document.getElementById("consultationType").value;
-  let name = document.getElementById("clientName").value;
-  let phone = document.getElementById("clientPhone").value;
-  let caseType = document.getElementById("caseType").value;
-  let date = document.getElementById("bookingDate").value;
-  let time = document.getElementById("bookingTime").value;
-  let details = document.getElementById("caseDetails").value;
+
+window.sendBooking = function () {
+  const type = document.getElementById("consultationType").value;
+  const name = document.getElementById("clientName").value.trim();
+  const phone = document.getElementById("clientPhone").value.trim();
+  const caseType = document.getElementById("caseType").value;
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const details = document.getElementById("caseDetails").value.trim();
 
   if (!name || !phone || !caseType || !details) {
     alert("Please fill Name, Phone, Case Type and Details.");
     return;
   }
 
-  try {
-    await addDoc(collection(db, "consultations"), {
-      name: name,
-      phone: phone,
-      caseType: caseType,
-      consultationType: type,
-      preferredDate: date,
-      preferredTime: time,
-      details: details,
-      status: "New Lead",
-      createdAt: serverTimestamp()
-    });
-
-    let message = `New Consultation Booking
+  const message = `JurisSathi New Booking
 
 Name: ${name}
 Mobile: ${phone}
@@ -445,14 +433,13 @@ Preferred Date: ${date}
 Preferred Time: ${time}
 Matter Details: ${details}`;
 
-    let whatsappURL = "https://wa.me/917354330031?text=" + encodeURIComponent(message);
-    window.open(whatsappURL, "_blank");
+  const whatsappURL =
+    "https://wa.me/917354330031?text=" +
+    encodeURIComponent(message);
 
-  } catch (error) {
-    alert("Booking save nahi hui. Please try again.");
-    console.error(error);
-  }
-}
+  window.open(whatsappURL, "_blank");
+};
+
     
 
 window.openReviewForm = function () {
